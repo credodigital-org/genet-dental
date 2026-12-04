@@ -1,0 +1,186 @@
+/* Dedicated service pages. Uses the site tokens from base.css. */
+
+.svc-detail { padding: 56px 0 40px; }
+
+.svc-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
+  align-items: start;
+}
+
+.svc-detail-main { max-width: 760px; }
+
+.svc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  font-size: .85rem;
+  color: var(--grey);
+}
+.svc-breadcrumb a { color: var(--purple); }
+.svc-breadcrumb a:hover { text-decoration: underline; }
+
+.svc-detail-main h2 {
+  font-size: 1.55rem;
+  line-height: 1.3;
+  margin: 40px 0 14px;
+}
+.svc-detail-main > h2:first-of-type { margin-top: 0; }
+.svc-detail-main p {
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 68ch;
+}
+
+.svc-benefits { display: grid; gap: 10px; }
+.svc-benefits li {
+  position: relative;
+  padding-left: 28px;
+}
+.svc-benefits li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: .5em;
+  width: 7px;
+  height: 12px;
+  border: solid var(--purple);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-50%);
+}
+
+/* The steps are a real sequence, so numbering is meaningful here. */
+.svc-steps { counter-reset: svc-step; display: grid; gap: 14px; }
+.svc-steps li {
+  counter-increment: svc-step;
+  position: relative;
+  padding-left: 48px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+}
+.svc-steps li::before {
+  content: counter(svc-step);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: var(--purple);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svc-faqs details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  margin-bottom: 10px;
+}
+.svc-faqs summary {
+  cursor: pointer;
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--purple-dark);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.svc-faqs summary::-webkit-details-marker { display: none; }
+.svc-faqs summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--purple);
+}
+.svc-faqs details[open] summary::after { content: "\2212"; }
+.svc-faqs summary:focus-visible,
+.svc-links a:focus-visible,
+.svc-side-card a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.svc-faqs details p { padding: 0 20px 18px; margin: 0; color: var(--grey); }
+
+/* Sidebar */
+.svc-detail-side { position: sticky; top: 100px; }
+.svc-side-card {
+  background: var(--card-lavender);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: grid;
+  gap: 12px;
+}
+.svc-side-card h3 { font-size: 1.3rem; }
+.svc-side-card > p { color: var(--grey); font-size: .92rem; }
+.svc-btn-line {
+  background: #fff;
+  color: var(--purple);
+  border: 1.5px solid var(--purple);
+}
+.svc-side-link {
+  text-align: center;
+  color: var(--purple);
+  font-weight: 600;
+  font-size: .9rem;
+}
+.svc-side-link:hover { text-decoration: underline; }
+.svc-side-address {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: .85rem;
+  color: var(--grey);
+}
+
+/* Related treatments + shared link grid */
+.svc-related { padding: 24px 0 56px; }
+.svc-related h2 { font-size: 1.55rem; margin-bottom: 18px; }
+.svc-related-all { margin-top: 18px; }
+.svc-related-all a { color: var(--purple); font-weight: 600; }
+.svc-related-all a:hover { text-decoration: underline; }
+
+.svc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.svc-links a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--purple);
+  font-weight: 600;
+  font-size: .9rem;
+}
+.svc-links a:hover { background: var(--lavender); }
+
+.svc-all-section { padding: 0 0 64px; }
+.svc-all-section h2 { font-size: 1.7rem; margin-bottom: 8px; }
+.svc-all-section > .wrap > p { color: var(--grey); margin-bottom: 20px; }
+
+@media (max-width: 980px) {
+  .svc-detail { padding: 36px 0 24px; }
+  .svc-detail-grid { grid-template-columns: 1fr; gap: 32px; }
+  .svc-detail-side { position: static; }
+  .svc-detail-main h2 { font-size: 1.35rem; margin-top: 32px; }
+}
+
+.svc-main-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  background: var(--card-lavender);
+}

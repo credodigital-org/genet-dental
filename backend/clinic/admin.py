@@ -11,6 +11,7 @@ from .models import (
     GalleryImage,
     ServiceIcon,
     Service,
+    ServicePage,
     Testimonial,
     Treatment,
 )
@@ -74,6 +75,15 @@ class TreatmentAdmin(admin.ModelAdmin):
 class ServiceAdmin(admin.ModelAdmin):
     list_display = ["name", "order"]
     ordering = ["order", "id"]
+
+
+@admin.register(ServicePage)
+class ServicePageAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "is_published", "order", "updated_at")
+    list_editable = ("is_published", "order")
+    search_fields = ("name", "slug", "meta_title")
+    prepopulated_fields = {"slug": ("name",)}
+    ordering = ("order", "id")
 
 
 @admin.register(Facility)

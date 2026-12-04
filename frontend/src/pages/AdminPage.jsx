@@ -182,6 +182,31 @@ services: {
   ],
 },
 
+  "service-pages": {
+    label: "Service Pages",
+    singular: "Service page",
+    defaults: { is_published: true, order: 0, faqs: [] },
+    columns: ["name", "slug", "is_published", "order"],
+    fields: [
+      ["name", "Name (short, used in links and breadcrumbs)"],
+      ["slug", "URL slug (page address is /slug - do not change once live)"],
+      ["is_published", "Published (untick to hide the page)", "checkbox"],
+      ["order", "Display order", "number"],
+      ["meta_title", "Meta title (about 60 characters, shown in Google results)"],
+      ["meta_description", "Meta description (about 155 characters, shown in Google results)", "textarea"],
+      ["h1", "Page heading (H1)"],
+      ["intro", "Short introduction (under the heading)", "textarea"],
+      ["image", "Main image", "file", "image"],
+      ["image_alt", "Image alt text (describe the image for search engines)"],
+      ["overview_heading", "Overview heading"],
+      ["overview", "Overview text (one paragraph per line)", "textarea"],
+      ["benefits", "Benefits (one per line)", "textarea"],
+      ["steps", "What to expect - steps (one per line, in order)", "textarea"],
+      ["faqs", "Frequently asked questions", "faqs"],
+      ["related_slugs", "Related pages (optional, slugs separated by commas, e.g. dental-crowns, dentures)"],
+    ],
+  },
+
   facilities: {
     label: "Facilities",
     singular: "Facility",
@@ -232,6 +257,7 @@ const ADMIN_SECTIONS = [
   ["doctors", "Doctors"],
   ["treatments", "Treatments"],
   ["services", "Services"],
+  ["service-pages", "Service Pages"],
   ["facilities", "Facilities"],
   ["gallery", "Gallery"],
   ["testimonials", "Testimonials"],
@@ -442,6 +468,15 @@ async function save(values) {
   }
 }
 
+  if (resource === "service-pages") {
+    // The FAQ editor works with an array; the API receives it as JSON text.
+    preparedValues.faqs = JSON.stringify(
+      Array.isArray(values.faqs) ? values.faqs : []
+    );
+    delete preparedValues.image;
+    if (values.image instanceof File) preparedValues.image = values.image;
+  }
+
   const fileFields = new Set(
     cfg.fields
       .filter(([, , type]) => type === "file")
@@ -595,7 +630,7 @@ async function save(values) {
         <button
           className="admin-primary"
           onClick={() =>
-            setEditing({})
+            setEditing({ ...(cfg.defaults || {}) })
           }
         >
           + Add {cfg.singular}
@@ -1393,6 +1428,68 @@ function Field({
           </span>
         </div>
       </label>
+    );
+  }
+
+  /* =======================================================
+     FAQS (question and answer rows)
+     ======================================================= */
+
+  if (type === "faqs") {
+    const rows = Array.isArray(value) ? value : [];
+
+    const update = (index, key, text) =>
+      setValue(
+        rows.map((row, i) =>
+          i === index ? { ...row, [key]: text } : row
+        )
+      );
+
+    return (
+      <div className="faq-field full">
+        <span>{label}</span>
+
+        {rows.map((row, index) => (
+          <div className="faq-row" key={index}>
+            <input
+              placeholder="Question"
+              value={row.q ?? ""}
+              onChange={(event) =>
+                update(index, "q", event.target.value)
+              }
+            />
+
+            <textarea
+              rows="3"
+              placeholder="Answer"
+              value={row.a ?? ""}
+              onChange={(event) =>
+                update(index, "a", event.target.value)
+              }
+            />
+
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Remove question"
+              onClick={() =>
+                setValue(rows.filter((_, i) => i !== index))
+              }
+            >
+              ×
+            </button>
+          </div>
+        ))}
+
+        <button
+          type="button"
+          onClick={() =>
+            setValue([...rows, { q: "", a: "" }])
+          }
+        >
+          + Add question
+        </button>
+      </div>
     );
   }
 

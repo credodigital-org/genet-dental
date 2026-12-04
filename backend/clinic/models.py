@@ -352,3 +352,57 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.full_name} ({self.created_at:%Y-%m-%d})"
+
+
+class ServicePage(models.Model):
+    """A dedicated, SEO-focused treatment page served at /<slug>.
+
+    Edited by the SEO team from the content admin ("Service Pages").
+    List-style fields (overview, benefits, steps) hold one item per line.
+    """
+
+    slug = models.SlugField(
+        max_length=120,
+        unique=True,
+        help_text="Page URL: /<slug>. Lowercase letters, numbers and hyphens. "
+        "Do not change after the page is live.",
+    )
+    name = models.CharField(
+        max_length=150,
+        help_text="Short name used in links and breadcrumbs, e.g. Teeth Cleaning.",
+    )
+    is_published = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+
+    meta_title = models.CharField(max_length=70, blank=True, default="")
+    meta_description = models.CharField(max_length=170, blank=True, default="")
+
+    h1 = models.CharField(max_length=200, blank=True, default="")
+    intro = models.TextField(blank=True, default="")
+
+    image = models.ImageField(upload_to="service-pages/", blank=True, null=True)
+    image_alt = models.CharField(max_length=160, blank=True, default="")
+
+    overview_heading = models.CharField(max_length=200, blank=True, default="")
+    overview = models.TextField(blank=True, default="")
+    benefits = models.TextField(blank=True, default="")
+    steps = models.TextField(blank=True, default="")
+    faqs = models.JSONField(default=list, blank=True)
+
+    related_slugs = models.CharField(
+        max_length=300,
+        blank=True,
+        default="",
+        help_text="Optional. Comma-separated slugs of related pages. "
+        "Leave empty to link the next pages automatically.",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Service page"
+        verbose_name_plural = "Service pages"
+
+    def __str__(self):
+        return self.name
+

@@ -828,3 +828,17 @@
     flex-basis: 34px;
   }
 }
+/* Service Pages: FAQ editor rows */
+.faq-field { display: grid; gap: 10px; }
+.faq-field > span { font-weight: 600; }
+.faq-row {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 12px 44px 12px 12px;
+  border: 1px solid #e3e3ea;
+  border-radius: 10px;
+  background: #fafafd;
+}
+.faq-row .icon-btn { position: absolute; top: 8px; right: 8px; }
+.faq-field > button { justify-self: start; }

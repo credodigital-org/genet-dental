@@ -1,3 +1,4 @@
+from django.shortcuts import get_object_or_404
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -13,6 +14,7 @@ from .models import (
     GalleryImage,
     Service,
     ServiceIcon,
+    ServicePage,
     Testimonial,
     Treatment,
 )
@@ -27,6 +29,7 @@ from .serializers import (
     FacilitySerializer,
     GalleryImageSerializer,
     ServiceIconSerializer,
+    ServicePageSerializer,
     ServiceSerializer,
     TestimonialSerializer,
     TreatmentSerializer,
@@ -100,6 +103,24 @@ class ServiceViewSet(viewsets.ModelViewSet):
     queryset = Service.objects.all()
     serializer_class = ServiceSerializer
     permission_classes = [PublicReadAdminWrite]
+
+
+class ServicePageViewSet(viewsets.ModelViewSet):
+    """Dedicated SEO service pages. Public sees published pages; staff see all."""
+
+    serializer_class = ServicePageSerializer
+    permission_classes = [PublicReadAdminWrite]
+
+    def get_queryset(self):
+        qs = ServicePage.objects.all()
+        if not (self.request.user and self.request.user.is_staff):
+            qs = qs.filter(is_published=True)
+        return qs
+
+    @action(detail=False, methods=["get"], url_path=r"by-slug/(?P<slug>[-a-zA-Z0-9_]+)")
+    def by_slug(self, request, slug=None):
+        page = get_object_or_404(self.get_queryset(), slug=slug.lower())
+        return Response(self.get_serializer(page).data)
 
 
 class FacilityViewSet(viewsets.ModelViewSet):
