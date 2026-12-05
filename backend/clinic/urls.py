@@ -10,6 +10,7 @@ from .views import (
     FacilityViewSet,
     GalleryImageViewSet,
     ServiceIconViewSet,
+    ServicePageViewSet,
     ServiceViewSet,
     TestimonialViewSet,
     TreatmentViewSet,
@@ -21,6 +22,7 @@ router.register("about-content", AboutContentViewSet, basename="about-content")
 router.register("service-icons", ServiceIconViewSet, basename="service-icon")
 router.register("treatments", TreatmentViewSet, basename="treatment")
 router.register("services", ServiceViewSet, basename="service")
+router.register("service-pages", ServicePageViewSet, basename="service-page")
 router.register("facilities", FacilityViewSet, basename="facility")
 router.register("doctors", DoctorViewSet, basename="doctor")
 router.register("core-values", CoreValueViewSet, basename="core-value")

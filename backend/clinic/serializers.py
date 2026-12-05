@@ -11,6 +11,7 @@ from .models import (
     GalleryImage,
     Service,
     ServiceIcon,
+    ServicePage,
     Testimonial,
     Treatment,
 )
@@ -122,3 +123,47 @@ class ContactMessageSerializer(serializers.ModelSerializer):
         model = ContactMessage
         fields = ["id", "full_name", "email", "subject", "phone", "comments", "created_at", "is_handled"]
         read_only_fields = ["id", "created_at"]
+
+
+# URLs that already belong to the site or the API; a service page cannot use them.
+RESERVED_SERVICE_SLUGS = {
+    "admin", "api", "services", "about", "contact", "doctors", "facilities",
+    "media", "static", "sitemap", "robots", "login",
+}
+
+
+class ServicePageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ServicePage
+        fields = [
+            "id", "slug", "name", "is_published", "order",
+            "meta_title", "meta_description",
+            "h1", "intro", "image", "image_alt",
+            "overview_heading", "overview", "benefits", "steps",
+            "faqs", "related_slugs", "updated_at",
+        ]
+        read_only_fields = ["id", "updated_at"]
+
+    def validate_slug(self, value):
+        value = value.strip().lower()
+        if value in RESERVED_SERVICE_SLUGS:
+            raise serializers.ValidationError(
+                "This URL is already used by the website. Choose a different slug."
+            )
+        return value
+
+    def validate_faqs(self, value):
+        if not isinstance(value, list):
+            raise serializers.ValidationError("FAQs must be a list of questions and answers.")
+        cleaned = []
+        for item in value:
+            if not isinstance(item, dict):
+                raise serializers.ValidationError("Each FAQ needs a question and an answer.")
+            q = str(item.get("q", "")).strip()
+            a = str(item.get("a", "")).strip()
+            if q and a:
+                cleaned.append({"q": q, "a": a})
+            elif q or a:
+                raise serializers.ValidationError("Each FAQ needs both a question and an answer.")
+        return cleaned
+

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import PageHero from "../components/PageHero";
 import Insurance from "../components/Insurance";
+import ServiceLinks from "../components/ServiceLinks";
 import { apiGet, mediaUrl } from "../api";
 
 import servicesBackground from "../assets/images/services-hero1.png";
@@ -210,6 +211,19 @@ export default function ServicesPage() {
 
             )}
 
+        </div>
+      </section>
+
+
+      {/* ===================================================
+          TREATMENT PAGES (internal links to dedicated pages)
+      =================================================== */}
+
+      <section className="svc-all-section">
+        <div className="wrap">
+          <h2>Explore our treatments</h2>
+          <p>Read more about each treatment we offer at our Muroor clinic.</p>
+          <ServiceLinks />
         </div>
       </section>
 
