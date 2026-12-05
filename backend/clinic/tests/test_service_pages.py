@@ -69,3 +69,13 @@ class ServicePageApiTests(APITestCase):
         ServicePage.objects.filter(slug="invisalign").update(meta_title="Edited by SEO")
         call_command("seed_service_pages")
         self.assertEqual(ServicePage.objects.get(slug="invisalign").meta_title, "Edited by SEO")
+
+
+class ServiceCardLinkTests(APITestCase):
+    def test_service_api_exposes_page_slug(self):
+        from clinic.models import Service
+
+        Service.objects.create(name="Dental Implants", page_slug="dental-implants")
+        response = self.client.get("/api/services/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()[0]["page_slug"], "dental-implants")

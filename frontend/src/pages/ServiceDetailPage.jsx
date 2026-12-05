@@ -170,14 +170,16 @@ export default function ServiceDetailPage({ service }) {
 
       <section className="svc-related">
         <div className="wrap">
-          <h2>Related treatments</h2>
+          <h2>Other services</h2>
           <ServiceLinks
             slugs={service.related.length ? service.related : undefined}
             exclude={service.slug}
             limit={3}
           />
           <p className="svc-related-all">
-            <Link to="/services">View all dental services</Link>
+            <Link to="/services" className="btn svc-btn-line">
+              <span aria-hidden="true">←</span> Back to all services
+            </Link>
           </p>
         </div>
       </section>

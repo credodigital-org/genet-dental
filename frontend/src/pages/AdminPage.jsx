@@ -179,6 +179,7 @@ services: {
     ["order", "Display order", "number"],
     ["image", "Image", "file", "image"],
     ["icon", "Service Icon", "file", "image"],
+    ["page_slug", "Detail page for the 'View details' button (slug from Service Pages, e.g. dental-implants; leave empty for no button)"],
   ],
 },
 

@@ -242,6 +242,14 @@ class Service(models.Model):
 
     order = models.PositiveIntegerField(default=0)
 
+    page_slug = models.SlugField(
+        max_length=120,
+        blank=True,
+        default="",
+        help_text="Optional. Slug of the dedicated service page this card links to "
+        "(e.g. dental-implants). Leave empty for no 'View details' button.",
+    )
+
     class Meta:
         ordering = ["order", "id"]
 
