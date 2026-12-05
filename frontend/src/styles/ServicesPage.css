@@ -1315,3 +1315,31 @@
   }
 
 }
+/* "View details" button on each service card */
+.service-card-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 20px;
+
+  border: 1.5px solid var(--purple);
+  border-radius: 999px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--purple);
+  background: transparent;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.service-card-link:hover,
+.service-card-link:focus-visible {
+  background: var(--purple);
+  color: #fff;
+}
+
+.service-card-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}

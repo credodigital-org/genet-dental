@@ -61,6 +61,7 @@ class ServiceSerializer(serializers.ModelSerializer):
             "image",
             "icon",
             "order",
+            "page_slug",
         ]
 
 

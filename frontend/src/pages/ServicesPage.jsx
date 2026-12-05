@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import Insurance from "../components/Insurance";
 import ServiceLinks from "../components/ServiceLinks";
+import useServicePages from "../hooks/useServicePages";
 import { apiGet, mediaUrl } from "../api";
 
 import servicesBackground from "../assets/images/services-hero1.png";
@@ -37,6 +39,9 @@ export default function ServicesPage() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // Dedicated detail pages that are currently live (used for "View details").
+  const detailPages = useServicePages();
 
 
   /* =======================================================
@@ -200,6 +205,19 @@ export default function ServicesPage() {
                           {service.description}
                         </p>
                       )}
+
+                      {service.page_slug &&
+                        detailPages.some(
+                          (page) => page.slug === service.page_slug
+                        ) && (
+                          <Link
+                            to={`/${service.page_slug}`}
+                            className="service-card-link"
+                            aria-label={`View details about ${service.name}`}
+                          >
+                            View details <span aria-hidden="true">→</span>
+                          </Link>
+                        )}
 
                     </div>
 

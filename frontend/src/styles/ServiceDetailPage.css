@@ -144,9 +144,7 @@
 /* Related treatments + shared link grid */
 .svc-related { padding: 24px 0 56px; }
 .svc-related h2 { font-size: 1.55rem; margin-bottom: 18px; }
-.svc-related-all { margin-top: 18px; }
-.svc-related-all a { color: var(--purple); font-weight: 600; }
-.svc-related-all a:hover { text-decoration: underline; }
+.svc-related-all { margin-top: 22px; }
 
 .svc-links {
   display: flex;
