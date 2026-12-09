@@ -62,3 +62,19 @@ class SitemapTests(APITestCase):
         self.assertIn("/blog</loc>", body)
         self.assertNotIn("hidden-page", body)
         self.assertNotIn("/blog/draft", body)
+
+
+class SampleBlogCommandTests(APITestCase):
+    def test_sample_is_draft_by_default_and_can_be_published(self):
+        from django.core.management import call_command
+
+        call_command("seed_sample_blog")
+        post = BlogPost.objects.get(slug="how-often-should-you-get-your-teeth-cleaned")
+        self.assertFalse(post.is_published)
+        self.assertEqual(self.client.get("/api/blog-posts/").json(), [])
+
+        call_command("seed_sample_blog", "--publish")
+        post.refresh_from_db()
+        self.assertTrue(post.is_published)
+        self.assertEqual(len(self.client.get("/api/blog-posts/").json()), 1)
+        self.assertEqual(BlogPost.objects.count(), 1)
