@@ -1,5 +1,7 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
+from .sitemap import sitemap_xml
 from .views import (
     AboutContentViewSet,
     AppointmentRequestViewSet,
@@ -9,6 +11,7 @@ from .views import (
     DoctorViewSet,
     FacilityViewSet,
     GalleryImageViewSet,
+    BlogPostViewSet,
     ServiceIconViewSet,
     ServicePageViewSet,
     ServiceViewSet,
@@ -23,6 +26,7 @@ router.register("service-icons", ServiceIconViewSet, basename="service-icon")
 router.register("treatments", TreatmentViewSet, basename="treatment")
 router.register("services", ServiceViewSet, basename="service")
 router.register("service-pages", ServicePageViewSet, basename="service-page")
+router.register("blog-posts", BlogPostViewSet, basename="blog-post")
 router.register("facilities", FacilityViewSet, basename="facility")
 router.register("doctors", DoctorViewSet, basename="doctor")
 router.register("core-values", CoreValueViewSet, basename="core-value")
@@ -31,4 +35,4 @@ router.register("testimonials", TestimonialViewSet, basename="testimonial")
 router.register("appointment-requests", AppointmentRequestViewSet, basename="appointment-request")
 router.register("contact-messages", ContactMessageViewSet, basename="contact-message")
 
-urlpatterns = router.urls
+urlpatterns = [path("sitemap.xml", sitemap_xml, name="sitemap")] + router.urls

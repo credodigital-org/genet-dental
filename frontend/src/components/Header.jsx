@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: "/facilities", label: "Our Facilities" },
   { to: "/doctors", label: "Our Doctors" },
   { to: "/about", label: "About Us" },
+  { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -57,7 +58,12 @@ export default function Header() {
             <Link
               key={link.to}
               to={link.to}
-              className={location.pathname === link.to ? "active" : ""}
+              className={
+                location.pathname === link.to ||
+                (link.to !== "/" && location.pathname.startsWith(`${link.to}/`))
+                  ? "active"
+                  : ""
+              }
               onClick={() => setOpen(false)}
             >
               {link.label}

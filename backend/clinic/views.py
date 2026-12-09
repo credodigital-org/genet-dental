@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -6,6 +7,7 @@ from rest_framework.response import Response
 from .models import (
     AboutContent,
     AppointmentRequest,
+    BlogPost,
     ClinicInfo,
     ContactMessage,
     CoreValue,
@@ -22,6 +24,7 @@ from .permissions import PublicCreateAdminManage, PublicReadAdminWrite
 from .serializers import (
     AboutContentSerializer,
     AppointmentRequestSerializer,
+    BlogPostSerializer,
     ClinicInfoSerializer,
     ContactMessageSerializer,
     CoreValueSerializer,
@@ -121,6 +124,24 @@ class ServicePageViewSet(viewsets.ModelViewSet):
     def by_slug(self, request, slug=None):
         page = get_object_or_404(self.get_queryset(), slug=slug.lower())
         return Response(self.get_serializer(page).data)
+
+
+class BlogPostViewSet(viewsets.ModelViewSet):
+    """Blog posts. Public sees published posts dated today or earlier; staff see all."""
+
+    serializer_class = BlogPostSerializer
+    permission_classes = [PublicReadAdminWrite]
+
+    def get_queryset(self):
+        qs = BlogPost.objects.all()
+        if not (self.request.user and self.request.user.is_staff):
+            qs = qs.filter(is_published=True, published_on__lte=timezone.localdate())
+        return qs
+
+    @action(detail=False, methods=["get"], url_path=r"by-slug/(?P<slug>[-a-zA-Z0-9_]+)")
+    def by_slug(self, request, slug=None):
+        post = get_object_or_404(self.get_queryset(), slug=slug.lower())
+        return Response(self.get_serializer(post).data)
 
 
 class FacilityViewSet(viewsets.ModelViewSet):
