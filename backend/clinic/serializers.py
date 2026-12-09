@@ -3,6 +3,7 @@ from rest_framework import serializers
 from .models import (
     AboutContent,
     AppointmentRequest,
+    BlogPost,
     ClinicInfo,
     ContactMessage,
     CoreValue,
@@ -129,7 +130,7 @@ class ContactMessageSerializer(serializers.ModelSerializer):
 # URLs that already belong to the site or the API; a service page cannot use them.
 RESERVED_SERVICE_SLUGS = {
     "admin", "api", "services", "about", "contact", "doctors", "facilities",
-    "media", "static", "sitemap", "robots", "login",
+    "media", "static", "sitemap", "robots", "login", "blog",
 }
 
 
@@ -167,4 +168,20 @@ class ServicePageSerializer(serializers.ModelSerializer):
             elif q or a:
                 raise serializers.ValidationError("Each FAQ needs both a question and an answer.")
         return cleaned
+
+
+class BlogPostSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = BlogPost
+        fields = [
+            "id", "title", "slug", "is_published", "published_on",
+            "category", "author", "excerpt",
+            "cover_image", "cover_alt", "content",
+            "meta_title", "meta_description", "related_service_slug",
+            "updated_at",
+        ]
+        read_only_fields = ["id", "updated_at"]
+
+    def validate_slug(self, value):
+        return value.strip().lower()
 

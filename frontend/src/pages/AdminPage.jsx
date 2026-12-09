@@ -208,6 +208,34 @@ services: {
     ],
   },
 
+  "blog-posts": {
+    label: "Blog Posts",
+    singular: "Blog post",
+    get defaults() {
+      return {
+        is_published: true,
+        author: "Genet Dental Team",
+        published_on: new Date().toLocaleDateString("en-CA"),
+      };
+    },
+    columns: ["title", "category", "published_on", "is_published"],
+    fields: [
+      ["title", "Title"],
+      ["slug", "URL slug (article address is /blog/slug - do not change once live)"],
+      ["is_published", "Published (untick to keep as a draft)", "checkbox"],
+      ["published_on", "Publish date (future dates stay hidden until that day)", "date"],
+      ["category", "Category (e.g. Dental Care, Implants)"],
+      ["author", "Author"],
+      ["excerpt", "Summary shown on the blog list (about 160 characters)", "textarea"],
+      ["cover_image", "Cover image", "file", "image"],
+      ["cover_alt", "Cover image alt text (describe the image for search engines)"],
+      ["content", "Article text. Use ## for a heading, ### for a subheading, - for bullets, 1. for numbers, **bold**, [link text](/dental-implants). Leave a blank line between paragraphs.", "textarea"],
+      ["meta_title", "Meta title (about 60 characters, shown in Google results)"],
+      ["meta_description", "Meta description (about 155 characters, shown in Google results)", "textarea"],
+      ["related_service_slug", "Promote a service page at the end of the post (optional, slug e.g. dental-implants)"],
+    ],
+  },
+
   facilities: {
     label: "Facilities",
     singular: "Facility",
@@ -259,6 +287,7 @@ const ADMIN_SECTIONS = [
   ["treatments", "Treatments"],
   ["services", "Services"],
   ["service-pages", "Service Pages"],
+  ["blog-posts", "Blog Posts"],
   ["facilities", "Facilities"],
   ["gallery", "Gallery"],
   ["testimonials", "Testimonials"],
@@ -1504,7 +1533,7 @@ function Field({
         {label}
 
         <textarea
-          rows="5"
+          rows={name === "content" ? "18" : "5"}
           value={value ?? ""}
           onChange={(event) =>
             setValue(
@@ -1586,8 +1615,8 @@ function Field({
 
       <input
         type={
-          type === "number"
-            ? "number"
+          type === "number" || type === "date"
+            ? type
             : "text"
         }
         value={value ?? ""}

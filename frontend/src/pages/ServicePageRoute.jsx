@@ -1,24 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { apiGet } from "../api";
 import { normalizeApiPage, staticPage } from "../data/servicePageContent";
 import ServiceDetailPage from "./ServiceDetailPage";
-import useSeo from "../hooks/useSeo";
-
-function NotFound() {
-  useSeo({ title: "Page not found | Genet Dental", path: "/", noindex: true });
-  return (
-    <section>
-      <div className="wrap" style={{ textAlign: "center" }}>
-        <h1>Page not found</h1>
-        <p style={{ margin: "12px 0 24px" }}>
-          The page you are looking for does not exist or has moved.
-        </p>
-        <Link to="/" className="btn btn-purple">Back to home</Link>
-      </div>
-    </section>
-  );
-}
+import NotFound from "../components/NotFound";
 
 /**
  * Handles /:slug. Looks the page up in the admin-managed content first,

@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from .models import (
+    BlogPost,
     AboutContent,
     AppointmentRequest,
     ClinicInfo,
@@ -84,6 +85,16 @@ class ServicePageAdmin(admin.ModelAdmin):
     search_fields = ("name", "slug", "meta_title")
     prepopulated_fields = {"slug": ("name",)}
     ordering = ("order", "id")
+
+
+@admin.register(BlogPost)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ("title", "slug", "category", "published_on", "is_published")
+    list_editable = ("is_published",)
+    list_filter = ("is_published", "category")
+    search_fields = ("title", "slug", "excerpt")
+    prepopulated_fields = {"slug": ("title",)}
+    date_hierarchy = "published_on"
 
 
 @admin.register(Facility)

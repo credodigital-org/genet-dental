@@ -88,6 +88,7 @@ class ServiceIcon(models.Model):
 #         return self.name
 
 from django.db import models
+from django.utils import timezone
 from django.utils.text import slugify
 
 
@@ -413,4 +414,51 @@ class ServicePage(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class BlogPost(models.Model):
+    """A blog article shown at /blog/<slug>. Edited from the content admin."""
+
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(
+        max_length=160,
+        unique=True,
+        help_text="Article URL: /blog/<slug>. Lowercase letters, numbers and hyphens. "
+        "Do not change after the post is live.",
+    )
+    is_published = models.BooleanField(default=True)
+    published_on = models.DateField(
+        default=timezone.localdate,
+        help_text="Posts dated in the future stay hidden until that day.",
+    )
+    category = models.CharField(max_length=80, blank=True, default="")
+    author = models.CharField(max_length=120, blank=True, default="Genet Dental Team")
+    excerpt = models.TextField(
+        blank=True,
+        default="",
+        help_text="Short summary shown on the blog list (about 160 characters).",
+    )
+
+    cover_image = models.ImageField(upload_to="blog/", blank=True, null=True)
+    cover_alt = models.CharField(max_length=160, blank=True, default="")
+
+    content = models.TextField(blank=True, default="")
+
+    meta_title = models.CharField(max_length=70, blank=True, default="")
+    meta_description = models.CharField(max_length=170, blank=True, default="")
+    related_service_slug = models.SlugField(
+        max_length=120,
+        blank=True,
+        default="",
+        help_text="Optional. Slug of a service page to promote at the end of the post.",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-published_on", "-id"]
+        verbose_name = "Blog post"
+        verbose_name_plural = "Blog posts"
+
+    def __str__(self):
+        return self.title
 
