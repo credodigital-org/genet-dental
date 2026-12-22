@@ -1,7 +1,10 @@
+import usePageSeo from "../hooks/usePageSeo";
 import { useState } from "react";
 import "../styles/ContactPage.css";
 
 export default function ContactPage() {
+  usePageSeo("contact", "/contact");
+
   const [form, setForm] = useState({
     full_name: "",
     email: "",

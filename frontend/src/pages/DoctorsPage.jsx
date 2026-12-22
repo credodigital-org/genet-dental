@@ -1,3 +1,4 @@
+import usePageSeo from "../hooks/usePageSeo";
 import { useEffect, useState } from "react";
 import PageHero from "../components/PageHero";
 import Insurance from "../components/Insurance";
@@ -58,6 +59,8 @@ function BookConsultationButton() {
 
 
 export default function DoctorsPage() {
+  usePageSeo("doctors", "/doctors");
+
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

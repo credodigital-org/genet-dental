@@ -31,6 +31,9 @@ export default function useSeo({
   const jsonKey = JSON.stringify(jsonLd);
 
   useEffect(() => {
+    // No title means "leave this page's defaults alone".
+    if (!title) return undefined;
+
     const prevTitle = document.title;
     const url = `${SITE_URL}${path}`;
     const created = [];

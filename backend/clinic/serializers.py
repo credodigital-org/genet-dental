@@ -10,6 +10,7 @@ from .models import (
     Doctor,
     Facility,
     GalleryImage,
+    PageSeo,
     Service,
     ServiceIcon,
     ServicePage,
@@ -134,6 +135,23 @@ RESERVED_SERVICE_SLUGS = {
 }
 
 
+def clean_faqs(value):
+    """Validates a list of {q, a} FAQ items and drops fully empty rows."""
+    if not isinstance(value, list):
+        raise serializers.ValidationError("FAQs must be a list of questions and answers.")
+    cleaned = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise serializers.ValidationError("Each FAQ needs a question and an answer.")
+        q = str(item.get("q", "")).strip()
+        a = str(item.get("a", "")).strip()
+        if q and a:
+            cleaned.append({"q": q, "a": a})
+        elif q or a:
+            raise serializers.ValidationError("Each FAQ needs both a question and an answer.")
+    return cleaned
+
+
 class ServicePageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ServicePage
@@ -155,19 +173,7 @@ class ServicePageSerializer(serializers.ModelSerializer):
         return value
 
     def validate_faqs(self, value):
-        if not isinstance(value, list):
-            raise serializers.ValidationError("FAQs must be a list of questions and answers.")
-        cleaned = []
-        for item in value:
-            if not isinstance(item, dict):
-                raise serializers.ValidationError("Each FAQ needs a question and an answer.")
-            q = str(item.get("q", "")).strip()
-            a = str(item.get("a", "")).strip()
-            if q and a:
-                cleaned.append({"q": q, "a": a})
-            elif q or a:
-                raise serializers.ValidationError("Each FAQ needs both a question and an answer.")
-        return cleaned
+        return clean_faqs(value)
 
 
 class BlogPostSerializer(serializers.ModelSerializer):
@@ -177,11 +183,21 @@ class BlogPostSerializer(serializers.ModelSerializer):
             "id", "title", "slug", "is_published", "published_on",
             "category", "author", "excerpt",
             "cover_image", "cover_alt", "content",
-            "meta_title", "meta_description", "related_service_slug",
+            "faqs", "meta_title", "meta_description", "related_service_slug",
             "updated_at",
         ]
         read_only_fields = ["id", "updated_at"]
 
     def validate_slug(self, value):
         return value.strip().lower()
+
+    def validate_faqs(self, value):
+        return clean_faqs(value)
+
+
+class PageSeoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PageSeo
+        fields = ["id", "page_key", "label", "meta_title", "meta_description", "order", "updated_at"]
+        read_only_fields = ["id", "updated_at"]
 

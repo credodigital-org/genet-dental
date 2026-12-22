@@ -173,6 +173,7 @@
 // }
 
 
+import usePageSeo from "../hooks/usePageSeo";
 import { useEffect, useState } from "react";
 
 import { apiGet } from "../api";
@@ -187,6 +188,8 @@ import Insurance from "../components/Insurance";
 import Visit from "../components/Visit";
 
 export default function HomePage() {
+  usePageSeo("home", "/");
+
   const [data, setData] = useState({
     treatments: [],
     doctors: [],

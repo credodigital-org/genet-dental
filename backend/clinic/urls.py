@@ -12,6 +12,7 @@ from .views import (
     FacilityViewSet,
     GalleryImageViewSet,
     BlogPostViewSet,
+    PageSeoViewSet,
     ServiceIconViewSet,
     ServicePageViewSet,
     ServiceViewSet,
@@ -27,6 +28,7 @@ router.register("treatments", TreatmentViewSet, basename="treatment")
 router.register("services", ServiceViewSet, basename="service")
 router.register("service-pages", ServicePageViewSet, basename="service-page")
 router.register("blog-posts", BlogPostViewSet, basename="blog-post")
+router.register("page-seo", PageSeoViewSet, basename="page-seo")
 router.register("facilities", FacilityViewSet, basename="facility")
 router.register("doctors", DoctorViewSet, basename="doctor")
 router.register("core-values", CoreValueViewSet, basename="core-value")

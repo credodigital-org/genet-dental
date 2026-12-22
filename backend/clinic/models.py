@@ -446,6 +446,7 @@ class BlogPost(models.Model):
 
     meta_title = models.CharField(max_length=70, blank=True, default="")
     meta_description = models.CharField(max_length=170, blank=True, default="")
+    faqs = models.JSONField(default=list, blank=True)
     related_service_slug = models.SlugField(
         max_length=120,
         blank=True,
@@ -461,4 +462,31 @@ class BlogPost(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class PageSeo(models.Model):
+    """Meta title and description for a fixed page (Home, About, Contact...).
+
+    Edited by the SEO team from the content admin ("Page SEO"). A blank field
+    means the website keeps its built-in default for that page.
+    """
+
+    page_key = models.SlugField(
+        max_length=50,
+        unique=True,
+        help_text="Internal key of the page (home, services, about...). Do not change.",
+    )
+    label = models.CharField(max_length=100, help_text="Page name shown in the admin.")
+    meta_title = models.CharField(max_length=70, blank=True, default="")
+    meta_description = models.CharField(max_length=170, blank=True, default="")
+    order = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Page SEO"
+        verbose_name_plural = "Page SEO"
+
+    def __str__(self):
+        return self.label
 

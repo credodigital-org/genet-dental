@@ -1,3 +1,4 @@
+import usePageSeo from "../hooks/usePageSeo";
 import { useEffect, useState } from "react";
 import Insurance from "../components/Insurance";
 import { WhatsAppIcon } from "../components/Header";
@@ -52,6 +53,8 @@ const CORE_VALUES = [
 ========================================================= */
 
 export default function AboutPage() {
+  usePageSeo("about", "/about");
+
   const [gallery, setGallery] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

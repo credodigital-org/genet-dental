@@ -78,3 +78,53 @@ class SampleBlogCommandTests(APITestCase):
         self.assertTrue(post.is_published)
         self.assertEqual(len(self.client.get("/api/blog-posts/").json()), 1)
         self.assertEqual(BlogPost.objects.count(), 1)
+
+
+class BlogFaqAndPageSeoTests(APITestCase):
+    def staff(self):
+        user = get_user_model().objects.create_user(username="seo", password="pw", is_staff=True)
+        self.client.force_authenticate(user)
+
+    def test_blog_post_faqs_are_saved_and_returned(self):
+        self.staff()
+        response = self.client.post(
+            "/api/blog-posts/",
+            {
+                "title": "With FAQs",
+                "slug": "with-faqs",
+                "faqs": '[{"q": "How often?", "a": "Every six months."}, {"q": "", "a": ""}]',
+            },
+            format="multipart",
+        )
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertEqual(response.json()["faqs"], [{"q": "How often?", "a": "Every six months."}])
+
+    def test_blog_faq_needs_question_and_answer(self):
+        self.staff()
+        response = self.client.post(
+            "/api/blog-posts/",
+            {"title": "Bad", "slug": "bad", "faqs": [{"q": "Only question", "a": ""}]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_page_seo_rows_are_seeded_and_public(self):
+        response = self.client.get("/api/page-seo/")
+        self.assertEqual(response.status_code, 200)
+        keys = [row["page_key"] for row in response.json()]
+        for key in ["home", "services", "facilities", "doctors", "about", "contact", "blog"]:
+            self.assertIn(key, keys)
+
+    def test_page_seo_can_be_edited_by_staff_only(self):
+        home = self.client.get("/api/page-seo/").json()[0]
+        denied = self.client.patch(f"/api/page-seo/{home['id']}/", {"meta_title": "X"}, format="json")
+        self.assertIn(denied.status_code, (401, 403))
+
+        self.staff()
+        ok = self.client.patch(
+            f"/api/page-seo/{home['id']}/",
+            {"meta_title": "Dentist in Muroor, Abu Dhabi | Genet Dental"},
+            format="json",
+        )
+        self.assertEqual(ok.status_code, 200, ok.content)
+        self.assertEqual(ok.json()["meta_title"], "Dentist in Muroor, Abu Dhabi | Genet Dental")

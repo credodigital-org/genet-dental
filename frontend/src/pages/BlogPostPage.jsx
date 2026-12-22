@@ -5,6 +5,7 @@ import CTASection from "../components/CTASection";
 import BlogCard, { formatBlogDate } from "../components/BlogCard";
 import NotFound from "../components/NotFound";
 import RichText from "../utils/RichText";
+import FaqList from "../components/FaqList";
 import useSeo, { SITE_URL } from "../hooks/useSeo";
 import useServicePages from "../hooks/useServicePages";
 import { apiGet, mediaUrl } from "../api";
@@ -18,6 +19,7 @@ function PostView({ post, others }) {
   const servicePages = useServicePages();
   const path = `/blog/${post.slug}`;
   const image = post.cover_image ? mediaUrl(post.cover_image) : undefined;
+  const faqs = Array.isArray(post.faqs) ? post.faqs.filter((f) => f && f.q && f.a) : [];
   const promoted = post.related_service_slug
     ? servicePages.find((p) => p.slug === post.related_service_slug)
     : null;
@@ -40,6 +42,19 @@ function PostView({ post, others }) {
         publisher: { "@type": "Organization", name: "Genet Dental Specialized Center" },
         mainEntityOfPage: `${SITE_URL}${path}`,
       },
+      ...(faqs.length
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -90,6 +105,8 @@ function PostView({ post, others }) {
             <div className="blog-post-content">
               <RichText text={post.content} />
             </div>
+
+            <FaqList faqs={faqs} />
 
             {promoted && (
               <aside className="blog-promo">
