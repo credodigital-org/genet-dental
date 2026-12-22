@@ -10,6 +10,7 @@ from .models import (
     Doctor,
     Facility,
     GalleryImage,
+    PageSeo,
     ServiceIcon,
     Service,
     ServicePage,
@@ -95,6 +96,12 @@ class BlogPostAdmin(admin.ModelAdmin):
     search_fields = ("title", "slug", "excerpt")
     prepopulated_fields = {"slug": ("title",)}
     date_hierarchy = "published_on"
+
+
+@admin.register(PageSeo)
+class PageSeoAdmin(admin.ModelAdmin):
+    list_display = ("label", "page_key", "meta_title", "updated_at")
+    ordering = ("order", "id")
 
 
 @admin.register(Facility)

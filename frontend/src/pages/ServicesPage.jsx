@@ -1,3 +1,4 @@
+import usePageSeo from "../hooks/usePageSeo";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
@@ -36,6 +37,8 @@ function GenericToothIcon() {
 ========================================================= */
 
 export default function ServicesPage() {
+  usePageSeo("services", "/services");
+
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

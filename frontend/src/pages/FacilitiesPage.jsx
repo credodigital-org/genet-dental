@@ -7,6 +7,7 @@
 // export default function FacilitiesPage(){const [facilities,setFacilities]=useState([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");useEffect(()=>{apiGet("facilities").then(d=>setFacilities(Array.isArray(d)?d:[])).catch(e=>setError(e.message)).finally(()=>setLoading(false));},[]);return <><PageHero eyebrow="Our Facilities" title="State-of-the-Art Technology" description="We use advanced technology and modern equipment to deliver precise, comfortable and effective dental care."/><section><div className="wrap">{loading?<div className="api-loading">Loading facilities…</div>:error?<div className="api-error">Unable to load facilities from the server.</div>:<div className="facilities-grid">{facilities.map(f=><div className="facility-card" key={f.id}><div className="facility-thumb">{f.photo?<img src={mediaUrl(f.photo)} alt={f.name}/>:<ScannerIcon/>}</div><h4>{f.name}</h4><p>{f.description}</p></div>)}</div>}</div></section><Insurance/></>}
 
 
+import usePageSeo from "../hooks/usePageSeo";
 import { useEffect, useState } from "react";
 import PageHero from "../components/PageHero";
 import Insurance from "../components/Insurance";
@@ -29,6 +30,8 @@ function ScannerIcon() {
 }
 
 export default function FacilitiesPage() {
+  usePageSeo("facilities", "/facilities");
+
   const [facilities, setFacilities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

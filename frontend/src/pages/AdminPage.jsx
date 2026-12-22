@@ -183,6 +183,19 @@ services: {
   ],
 },
 
+  "page-seo": {
+    label: "Page SEO",
+    singular: "Page",
+    columns: ["label", "meta_title", "meta_description"],
+    fields: [
+      ["label", "Page name (for your reference)"],
+      ["page_key", "Page key (do not change: home, services, facilities, doctors, about, contact, blog)"],
+      ["meta_title", "Meta title (about 60 characters, shown in Google results). Leave empty to keep the current default."],
+      ["meta_description", "Meta description (about 155 characters, shown in Google results). Leave empty to keep the current default.", "textarea"],
+      ["order", "Display order", "number"],
+    ],
+  },
+
   "service-pages": {
     label: "Service Pages",
     singular: "Service page",
@@ -215,6 +228,7 @@ services: {
       return {
         is_published: true,
         author: "Genet Dental Team",
+        faqs: [],
         published_on: new Date().toLocaleDateString("en-CA"),
       };
     },
@@ -230,6 +244,7 @@ services: {
       ["cover_image", "Cover image", "file", "image"],
       ["cover_alt", "Cover image alt text (describe the image for search engines)"],
       ["content", "Article text. Use ## for a heading, ### for a subheading, - for bullets, 1. for numbers, **bold**, [link text](/dental-implants). Leave a blank line between paragraphs.", "textarea"],
+      ["faqs", "Frequently asked questions (shown at the end of the article, optional)", "faqs"],
       ["meta_title", "Meta title (about 60 characters, shown in Google results)"],
       ["meta_description", "Meta description (about 155 characters, shown in Google results)", "textarea"],
       ["related_service_slug", "Promote a service page at the end of the post (optional, slug e.g. dental-implants)"],
@@ -286,6 +301,7 @@ const ADMIN_SECTIONS = [
   ["doctors", "Doctors"],
   ["treatments", "Treatments"],
   ["services", "Services"],
+  ["page-seo", "Page SEO (Home, About...)"],
   ["service-pages", "Service Pages"],
   ["blog-posts", "Blog Posts"],
   ["facilities", "Facilities"],
@@ -498,13 +514,11 @@ async function save(values) {
   }
 }
 
-  if (resource === "service-pages") {
+  if (cfg.fields.some(([, , type]) => type === "faqs")) {
     // The FAQ editor works with an array; the API receives it as JSON text.
     preparedValues.faqs = JSON.stringify(
       Array.isArray(values.faqs) ? values.faqs : []
     );
-    delete preparedValues.image;
-    if (values.image instanceof File) preparedValues.image = values.image;
   }
 
   const fileFields = new Set(

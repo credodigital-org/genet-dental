@@ -14,6 +14,7 @@ from .models import (
     Doctor,
     Facility,
     GalleryImage,
+    PageSeo,
     Service,
     ServiceIcon,
     ServicePage,
@@ -31,6 +32,7 @@ from .serializers import (
     DoctorSerializer,
     FacilitySerializer,
     GalleryImageSerializer,
+    PageSeoSerializer,
     ServiceIconSerializer,
     ServicePageSerializer,
     ServiceSerializer,
@@ -142,6 +144,14 @@ class BlogPostViewSet(viewsets.ModelViewSet):
     def by_slug(self, request, slug=None):
         post = get_object_or_404(self.get_queryset(), slug=slug.lower())
         return Response(self.get_serializer(post).data)
+
+
+class PageSeoViewSet(viewsets.ModelViewSet):
+    """Meta title/description for the fixed pages. Public read, staff write."""
+
+    queryset = PageSeo.objects.all()
+    serializer_class = PageSeoSerializer
+    permission_classes = [PublicReadAdminWrite]
 
 
 class FacilityViewSet(viewsets.ModelViewSet):
