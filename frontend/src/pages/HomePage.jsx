@@ -174,6 +174,8 @@
 
 
 import usePageSeo from "../hooks/usePageSeo";
+import useJsonLd from "../hooks/useJsonLd";
+import { HOME_SCHEMA } from "../data/homeSchema";
 import { useEffect, useState } from "react";
 
 import { apiGet } from "../api";
@@ -189,6 +191,7 @@ import Visit from "../components/Visit";
 
 export default function HomePage() {
   usePageSeo("home", "/");
+  useJsonLd(HOME_SCHEMA); // business schema from the SEO team: home page only
 
   const [data, setData] = useState({
     treatments: [],
